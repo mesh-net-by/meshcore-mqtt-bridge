@@ -1,6 +1,7 @@
 """potato-mesh sink: maps bridge events to potato-mesh API calls."""
 
 import asyncio
+import re
 import time
 
 import httpx
@@ -70,7 +71,14 @@ class PotatoSink(Sink):
 
     @staticmethod
     def _tag(data: dict) -> dict:
-        return {**data, "protocol": "meshcore", "ingestor": settings.potato_ingestor_name}
+        # potato-mesh >= 1.0.0 (SPEC SL5) rejects any non-canonical `ingestor`
+        # (must be "!xxxxxxxx"); such messages/telemetry are silently dropped.
+        # Use the repeater's node id, or omit the field until it is known.
+        out = {**data, "protocol": "meshcore"}
+        ingestor = state.repeater_node_id or settings.repeater_node_id
+        if ingestor and re.fullmatch(r"![0-9a-f]{8}", ingestor):
+            out["ingestor"] = ingestor
+        return out
 
     async def _send_node(self, node_id: str, data: dict) -> None:
         await self._post("/api/nodes", {node_id: self._tag(data)})

@@ -29,7 +29,6 @@ class Settings(BaseSettings):
     potato_host: str = ""
     potato_api_token: str = ""
     # Name shown in the potato-mesh ingestors list
-    potato_ingestor_name: str = "mqtt-ingestor"
 
     # Telegram sink (required when "telegram" is in SINKS)
     telegram_bot_token: str = ""

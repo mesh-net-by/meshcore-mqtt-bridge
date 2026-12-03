@@ -288,7 +288,7 @@ live in `state.py` — core writes them, sinks read them.
 
 `sinks/potato.py` (`PotatoSink`) owns everything potato-specific: HTTP client,
 event → API mapping, the 60 s `/api/ingestors` heartbeat. `POTATO_HOST`,
-`POTATO_API_TOKEN` and (by convention, unique per deployment) `POTATO_INGESTOR_NAME`
+`POTATO_API_TOKEN`
 are required only when `potato` is in `SINKS`.
 
 `sinks/telegram.py` (`TelegramSink`) talks to the Telegram Bot API via `httpx`
@@ -312,7 +312,7 @@ Source of truth: `config.py`; documented in `.env.example` and README. Grouping
 | MQTT (optional) | `MQTT_HOST` (`mosquitto` in Docker, `localhost` outside), `MQTT_PORT`, `MQTT_TOPIC_PREFIX`, `MQTT_CONSUMER_GROUP` |
 | Sinks | `SINKS` |
 | telegram (required) | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
-| potato (required) | `POTATO_HOST`, `POTATO_API_TOKEN`, `POTATO_INGESTOR_NAME` |
+| potato (required) | `POTATO_HOST`, `POTATO_API_TOKEN` |
 | Optional | `CHANNELS_RAW`, `TELEGRAM_CHANNELS_RAW`, `TELEGRAM_FORMAT`, `REPEATER_NODE_ID` (potato heartbeat), `LOG_LEVEL` |
 
 There is no replicas variable: scale with `docker compose up -d --scale ingestor=N`.

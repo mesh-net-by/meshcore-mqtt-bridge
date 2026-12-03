@@ -104,7 +104,6 @@ only when that sink is in `SINKS`, `no` = optional.
 | `TELEGRAM_FORMAT` | no | built-in template | Message template, see [Telegram Sink](#telegram-sink) |
 | `POTATO_HOST` | potato | — | potato-mesh base URL, e.g. `https://map.example.com` |
 | `POTATO_API_TOKEN` | potato | — | potato-mesh API bearer token |
-| `POTATO_INGESTOR_NAME` | potato | `mqtt-ingestor` | Ingestor name sent with every payload. Set a unique one per deployment, the default collides between installations |
 | `REPEATER_NODE_ID` | no | empty | potato heartbeat: repeater node id (e.g. `!3c15e67e`) before the first `status`; learned automatically |
 | `CHANNELS_RAW` | no | empty | Channel names to decrypt/forward, e.g. `test,news`. Empty = all public channels |
 | `LOG_LEVEL` | no | `INFO` | Log level |
